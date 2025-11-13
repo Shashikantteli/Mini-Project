@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Bank Statement Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ cache_buster }}">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+    <script defer src="{{ url_for('static', filename='dashboard.js') }}?v={{ cache_buster }}"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>💰 Bank Statement Analyzer</h2>
+            <div class="nav-links">
+                <a href="{{ url_for('user_profile') }}" class="btn btn-secondary">My Profile</a>
+                <a href="{{ url_for('upload_page') }}" class="btn btn-secondary">Upload New</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Spending Analysis Dashboard</h1>
+            <p class="muted">Comprehensive insights into your financial transactions</p>
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <h3>📊 Summary</h3>
+                <div id="summary">
+                    <p class="muted">Loading...</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h3>📈 Category Spend</h3>
+                <div id="categoryChart" style="height: 350px;"></div>
+            </div>
+            
+            <div class="card">
+                <h3>📅 Monthly Trends</h3>
+                <div id="trendsChart" style="height: 350px;"></div>
+            </div>
+            
+            <div class="card">
+                <h3>🔄 Recurring Payments</h3>
+                <div id="recurring">
+                    <p class="muted">Loading...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-top: 24px;">
+            <h3>📋 Recent Transactions</h3>
+            <div style="overflow-x: auto; max-height: 500px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Description</th>
+                            <th>Type</th>
+                            <th>Category</th>
+                            <th style="text-align:right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="txTableBody">
+                        <tr><td colspan="5" style="text-align:center;" class="muted">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Statement - Bank Statement Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v={{ cache_buster }}">
+    <script defer src="{{ url_for('static', filename='upload.js') }}?v={{ cache_buster }}"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>💰 Bank Statement Analyzer</h2>
+            <div class="nav-links">
+                <a href="{{ url_for('dashboard') }}" class="nav-link">Dashboard</a>
+                <a href="{{ url_for('user_profile') }}" class="nav-link">My Profile</a>
+                <a href="{{ url_for('logout') }}" class="btn btn-secondary">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-header">
+            <h1>Upload Bank Statement</h1>
+            <p class="muted">Upload your bank statement in PDF format to analyze your spending patterns</p>
+        </div>
+
+        <div class="upload-card">
+            <div class="upload-icon">📄</div>
+            <h3>Choose File to Upload</h3>
+            <p class="muted">Supported formats: PDF</p>
+            
+            <form id="uploadForm" class="upload-form">
+                <div class="file-input-wrapper">
+                    <input type="file" id="fileInput" accept=".csv,.pdf,.xlsx,.xls">
+                    <label for="fileInput" class="file-label">
+                        <span class="file-label-text">Choose File</span>
+                        <span class="file-name" id="fileName">No file chosen</span>
+                    </label>
+                </div>
+                
+                <div id="uploadStatus" class="status-message"></div>
+            </form>
+        </div>
+
+        <div class="manual-transaction-card">
+            <h3>➕ Manual Transaction Entry</h3>
+            <p class="muted">Add transactions that are not in your bank statement</p>
+            
+            <div id="manualTransactionsContainer">
+                <div class="manual-transaction-entry" data-entry-id="0">
+                    <div class="manual-form-row">
+                        <div class="manual-form-group">
+                            <label for="manualDate0">Date</label>
+                            <input type="date" id="manualDate0" class="manual-input" autocomplete="off" required>
+                        </div>
+                        <div class="manual-form-group">
+                            <label for="manualAmount0">Amount (₹)</label>
+                            <input type="number" id="manualAmount0" class="manual-input" step="0.01" min="0" placeholder="0.00" required>
+                        </div>
+                        <div class="manual-form-group">
+                            <label for="manualCategory0">Category</label>
+                            <select id="manualCategory0" class="manual-input" required>
+                                <option value="">Select Category</option>
+                                <option value="Food">Food</option>
+                                <option value="Groceries">Groceries</option>
+                                <option value="Travel">Travel</option>
+                                <option value="Shopping">Shopping</option>
+                                <option value="Utilities">Utilities</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Salary">Salary</option>
+                                <option value="Income">Income</option>
+                                <option value="Fees">Fees</option>
+                                <option value="Uncategorized">Uncategorized</option>
+                            </select>
+                        </div>
+                        <div class="manual-form-group">
+                            <label for="manualType0">Type</label>
+                            <select id="manualType0" class="manual-input" required>
+                                <option value="debit">Debit (Expense)</option>
+                                <option value="credit">Credit (Income)</option>
+                            </select>
+                        </div>
+                        <div class="manual-form-group">
+                            <label for="manualDescription0">Description</label>
+                            <input type="text" id="manualDescription0" class="manual-input" placeholder="Transaction description">
+                        </div>
+                        <div class="manual-form-group manual-actions">
+                            <button type="button" class="btn btn-secondary btn-remove-entry" onclick="removeManualEntry(0)" style="display:none;">Remove</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <button type="button" class="btn btn-secondary" id="addManualEntryBtn" onclick="addManualEntry()">
+                ➕ Add Another Entry
+            </button>
+            
+            <div style="margin-top: 24px;">
+                <button type="button" class="btn btn-primary btn-upload" id="uploadBtn">
+                    <span id="btnText">Upload & Process</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="info-card">
+            <h3>📋 Instructions</h3>
+            <ul>
+                <li>Upload your bank statement in PDF format</li>
+                <li>Add manual transactions for expenses not in your bank statement</li>
+                <li>The system will automatically parse and categorize your transactions</li>
+                <li>Click "Upload & Process" to process both PDF and manual entries together</li>
+                <li>After processing, you'll be redirected to the dashboard to view insights</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
+
